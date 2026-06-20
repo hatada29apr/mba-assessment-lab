@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>Management Assessment Lab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #05060a;
+      --card-bg: #11131a;
+      --accent: #f4c15d;
+      --accent-soft: #f4c15d22;
+      --text-main: #f7f7f7;
+      --text-sub: #c3c7d4;
+      --border-soft: #2a2e3a;
+      --danger: #e35b5b;
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #151827 0, #05060a 55%);
+      color: var(--text-main);
+      font-family: var(--font-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 16px 80px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .logo-wrapper {
+      margin-bottom: 20px;
+    }
+
+    .logo-placeholder {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 8px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, #ffffffaa 0, #f4c15d 25%, #11131a 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #11131a;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid #f4c15d55;
+      box-shadow: 0 0 40px #f4c15d33;
+    }
+
+    .logo-sub {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-sub);
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-top: 16px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      font-size: 15px;
+      color: var(--text-sub);
+    }
+
+    .catchcopy {
+      margin-top: 16px;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .lead {
+      margin: 24px auto 0;
+      max-width: 640px;
+      font-size: 14px;
+      color: var(--text-sub);
+    }
+
+    .lead p + p {
+      margin-top: 8px;
+    }
+
+    .section-title {
+      margin-top: 40px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-sub);
+    }
+
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .subject-card {
+      background: linear-gradient(145deg, #11131a, #090a0f);
+      border-radius: 12px;
+      padding: 16px 16px 14px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 10px 25px #00000066;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, border-color 0.15s ease-out, background 0.15s ease-out;
+      cursor: pointer;
+    }
+
+    .subject-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-soft);
+      box-shadow: 0 16px 35px #000000aa;
+      background: radial-gradient(circle at top, #181b2a, #090a0f);
+    }
+
+    .subject-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .subject-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, #ffffffaa 0, #f4c15d 40%, #11131a 80%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: #11131a;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .subject-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .subject-meta {
+      font-size: 11px;
+      color: var(--text-sub);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .subject-meta span {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #1a1d28;
+      border: 1px solid #2b3040;
+    }
+
+    .subject-desc {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+      min-height: 32px;
+    }
+
+    .subject-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    .subject-cta {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .subject-cta span {
+      margin-left: 4px;
+      font-size: 11px;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 22px;
+      }
+      .catchcopy {
+        font-size: 16px;
+      }
+      .lead {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="logo-wrapper">
+        <!-- ここに本物のロゴ画像を入れてもOK（imgタグに差し替え） -->
+        <div class="logo-placeholder">MAL</div>
+        <div class="logo-sub">MANAGEMENT ASSESSMENT LAB</div>
+      </div>
+
+      <h1>Management Assessment Lab</h1>
+      <div class="subtitle">MBA基礎とケースで鍛える実戦トレーニングラボ</div>
+      <div class="catchcopy">思考は、反復で強くなる。</div>
+
+      <div class="lead">
+        <p>MBA基礎6科目（戦略・マーケ・会計・ファイナンス・人と組織・ロジカル）を、完全オリジナル問題で体系的にトレーニングできます。</p>
+        <p>基礎知識からケース問題まで、実戦形式で“思考力”を鍛える学習アプリです。まずは学びたい科目を選んでください。</p>
+      </div>
+    </header>
+
+    <main>
+      <div class="section-title">SUBJECTS</div>
+      <section class="subjects-grid">
+        <article class="subject-card">
+          <div>
+            <div class="subject-header">
+              <div class="subject-icon">S</div>
+              <div class="subject-title">経営戦略</div>
+            </div>
+            <div class="subject-meta">
+              <span>全120問</span>
+              <span>難易度 1.6 / 5</span>
+            </div>
+            <div class="subject-desc">
+              競争戦略・成長戦略・事業ポートフォリオなど、戦略思考の基礎からケースまで。
+            </div>
+          </div>
+          <div class="subject-footer">
+            <div>戦略 / 事業 / 競争優位</div>
+            <div class="subject-cta">挑戦する<span>→</span></div>
+          </div>
+        </article>
+
+        <article class="subject-card">
+          <div>
+            <div class="subject-header">
+              <div class="subject-icon">M</div>
+              <div class="subject-title">マーケティング</div>
+            </div>
+            <div class="subject-meta">
+              <span>全120問</span>
+              <span>難易度 1.8 / 5</span>
+            </div>
+            <div class="subject-desc">
+              4P・STP・カスタマージャーニーなど、顧客起点の思考を実戦形式でトレーニング。
+            </div>
+          </div>
+          <div class="subject-footer">
+            <div>市場 / 顧客 / 提供価値</div>
+            <div class="subject-cta">挑戦する<span>→</span></div>
+          </div>
+        </article>
+
+        <article class="subject-card">
+          <div>
+            <div class="subject-header">
+              <div class="subject-icon">A</div>
+              <div class="subject-title">会計</div>
+            </div>
+            <div class="subject-meta">
+              <span>全120問</span>
+              <span>難易度 2.0 / 5</span>
+            </div>
+            <div class="subject-desc">
+              PL・BS・CFの読み方から、意思決定に活かすための会計思考まで。
+            </div>
+          </div>
+          <div class="subject-footer">
+            <div>PL / BS / CF</div>
+            <div class="subject-cta">挑戦する<span>→</span></div>
+          </div>
+        </article>
+
+        <article class="subject-card">
+          <div>
+            <div class="subject-header">
+              <div class="subject-icon">F</div>
+              <div class="subject-title">ファイナンス</div>
+            </div>
+            <div class="subject-meta">
+              <span>全120問</span>
+              <span>難易度 2.2 / 5</span>
+            </div>
+            <div class="subject-desc">
+              投資判断・企業価値評価・資本コストなど、意思決定に直結するファイナンスを扱います。
+            </div>
+          </div>
+          <div class="subject-footer">
+            <div>投資 / 資本コスト / 価値</div>
+            <div class="subject-cta">挑戦する<span>→</span></div>
+          </div>
+        </article>
+
+        <article class="subject-card">
+          <div>
+            <div class="subject-header">
+              <div class="subject-icon">P</div>
+              <div class="subject-title">人と組織</div>
+            </div>
+            <div class="subject-meta">
+              <span>全120問</span>
+              <span>難易度 1.7 / 5</span>
+            </div>
+            <div class="subject-desc">
+              動機づけ・評価・組織設計など、マネジメントに必要な「人と組織」の基礎を学びます。
+            </div>
+          </div>
+          <div class="subject-footer">
+            <div>マネジメント / 組織 / 人材</div>
+            <div class="subject-cta">挑戦する<span>→</span></div>
+          </div>
+        </article>
+
+        <article class="subject-card">
+          <div>
+            <div class="subject-header">
+              <div class="subject-icon">L</div>
+              <div class="subject-title">ロジカルシンキング</div>
+            </div>
+            <div class="subject-meta">
+              <span>全120問</span>
+              <span>難易度 1.5 / 5</span>
+            </div>
+            <div class="subject-desc">
+              MECE・因果関係・構造化など、すべての科目の土台となる思考技術を鍛えます。
+            </div>
+          </div>
+          <div class="subject-footer">
+            <div>構造化 / 仮説 / 検証</div>
+            <div class="subject-cta">挑戦する<span>→</span></div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
